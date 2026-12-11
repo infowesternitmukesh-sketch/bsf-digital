@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#1B365D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="BSF Digital" />
-  <title>Bengal Scouts Foundation — BSF Digital Management Platform</title>
+  <meta name="apple-mobile-web-app-title" content="Bengal Scouts Foundation" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>BSF Digital Management Platform — Bengal Scouts Foundation</title>
 
   <!-- Tailwind CSS v3.4 (Hex-safe for html2canvas PNG captures) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -512,39 +514,11 @@
           favLink.href = pngIcon512;
           document.head.appendChild(favLink);
 
-          const manifestObj = {
-            name: 'Bengal Scouts Foundation — BSF Digital Management Platform',
-            short_name: 'BSF Digital',
-            description: 'Official Digital Management & Audit Platform of Bengal Scouts Foundation',
-            start_url: window.location.origin + window.location.pathname,
-            scope: window.location.origin + '/',
-            display: 'standalone',
-            orientation: 'any',
-            background_color: '#1B365D',
-            theme_color: '#1B365D',
-            icons: [
-              { src: pngIcon512, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: pngIcon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          const mLink = document.createElement('link');
-          mLink.rel = 'manifest';
-          mLink.href = URL.createObjectURL(mBlob);
-          document.head.appendChild(mLink);
         };
         iconImg.src = DEFAULT_SEAL_DATA_URL;
 
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
-          const swCode = `
-            self.addEventListener('install', e => self.skipWaiting());
-            self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-            self.addEventListener('fetch', e => {
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
       } catch (e) {}
     })();
